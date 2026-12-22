@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER FIT · 健身與飲食分析系統</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap');
+
+    :root {
+      --cream: #F7F5F0;
+      --white: #FFFFFF;
+      --soft: #FCFBF8;
+      --border: #E2DDD1;
+      --ink: #1C1B18;
+      --muted: #5C584F;
+      --sage-dark: #1E2E2A;
+      --sage: #2F5D50;
+      --sage-mid: #407163;
+      --sage-pale: #E7EFEA;
+      --gold: #C48B5C;
+      --gold-light: #E3C29F;
+      --gold-pale: #F8F1E8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      line-height: 1.65;
+    }
+
+    /* 導覽列 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(30, 46, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196, 139, 92, 0.35);
+      padding: 12px 24px;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FAF8F5;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #D7E0DC;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    /* 容器 */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero 區 */
+    .hero {
+      padding: 44px 0 36px 0;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #1E2E2A 0%, #2F4B43 68%, #3A5A50 100%);
+      border: 1px solid rgba(196, 139, 92, 0.4);
+      border-radius: 22px;
+      padding: 52px 46px;
+      color: #FAF8F5;
+      box-shadow: 0 18px 44px rgba(28, 27, 24, 0.12);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-kicker {
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.25;
+      margin: 0 0 14px 0;
+      color: #FAF8F5;
+    }
+    .hero-desc {
+      color: #D7E0DC;
+      font-size: 1rem;
+      margin: 0 0 24px 0;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(227, 194, 159, 0.45);
+      color: #FAF8F5;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--gold);
+      color: #1C1B18;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline {
+      border: 1px solid rgba(227, 194, 159, 0.55);
+      color: #FAF8F5;
+      background: transparent;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .hero-stats {
+      display: grid;
+      gap: 14px;
+    }
+    .stat-box {
+      background: rgba(20, 32, 29, 0.65);
+      border: 1px solid rgba(227, 194, 159, 0.25);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-box strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .stat-box span {
+      font-size: 0.85rem;
+      color: #D7E0DC;
+    }
+
+    /* 區塊標題 */
+    section.block {
+      padding: 36px 0;
+    }
+    .sec-kicker {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.65rem;
+      margin: 0 0 22px 0;
+      color: var(--ink);
+    }
+
+    /* 卡片與網格 */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sage);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(28, 27, 24, 0.04);
+    }
+    .card.gold { border-top-color: var(--gold); }
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.06rem;
+      color: var(--sage-dark);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* 互動分頁預覽 */
+    .preview-shell {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(28, 27, 24, 0.05);
+    }
+    .preview-tabs {
+      display: flex;
+      background: var(--soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .preview-tab {
+      padding: 14px 22px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    .preview-tab.active {
+      color: var(--sage);
+      border-bottom-color: var(--sage);
+      background: var(--white);
+    }
+    .preview-panel {
+      display: none;
+      padding: 26px;
+    }
+    .preview-panel.active {
+      display: block;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sage);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi.gold { border-top-color: var(--gold); }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); }
+    .kpi .val { font-size: 1.28rem; font-weight: 700; color: var(--ink); margin: 4px 0; }
+    .kpi .sub { font-size: 0.76rem; color: var(--sage); }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table.clean-table th {
+      background: var(--sage-dark);
+      color: #FAF8F5;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    table.clean-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.clean-table tr:nth-child(even) td {
+      background: var(--soft);
+    }
+
+    pre.code-block {
+      background: #1E2E2A;
+      color: #FAF8F5;
+      padding: 18px 20px;
+      border-radius: 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.86rem;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-dot"></span>
+        <span>ATELIER FIT · 健身與飲食分析系統</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#preview">介面預覽</a>
+        <a href="#architecture">模組架構</a>
+        <a href="#quickstart">快速啟動</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="hero-kicker">ATELIER FIT · FITNESS &amp; DIET ANALYSIS SYSTEM</div>
+          <h1>健身與飲食分析系統</h1>
+          <p class="hero-desc">
+            結合「多人獨立帳號空間」、「重量／有氧訓練量化追蹤」、「Gemini 多模態飲食營養辨識」與「7 天／30 天週期習慣綜合評估」，協助增肌與減脂目標的科學化實踐。
+          </p>
+          <div class="badge-row">
+            <span class="badge">Python 3.12+</span>
+            <span class="badge">Gradio 6</span>
+            <span class="badge">Google Gemini API</span>
+            <span class="badge">Pydantic Structured Output</span>
+            <span class="badge">Plotly</span>
+          </div>
+          <div class="cta-row">
+            <a href="#preview" class="btn btn-primary">探索系統功能預覽</a>
+            <a href="#quickstart" class="btn btn-outline">查看安裝與啟動指南</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>🔐 多帳號獨立空間</strong>
+            <span>PBKDF2-SHA256 密碼雜湊與 <code>data/users/&lt;帳號&gt;/</code> 資料隔離，支援多人同時線上使用。</span>
+          </div>
+          <div class="stat-box">
+            <strong>📸 多模態 AI 營養解析</strong>
+            <span>支援飲食照片＋文字敘述，以 JSON Schema 穩定估算熱量、蛋白質、碳水與脂肪。</span>
+          </div>
+          <div class="stat-box">
+            <strong>📈 7 天／30 天習慣評估</strong>
+            <span>自動繪製熱量趨勢、部位頻率與營養素比例圖表，並產出四段式 AI 調整建議。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大核心功能 -->
+    <section class="block" id="features">
+      <div class="sec-kicker">CORE CAPABILITIES</div>
+      <h2 class="sec-title">核心功能特色</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3>🎯 個人目標設定</h3>
+          <p>支援「增肌（Bulking）」與「減脂（Cutting）」目標切換，可設定體重、每日目標熱量與蛋白質，作為達標率與 AI 評估基準。</p>
+        </div>
+        <div class="card gold">
+          <h3>🏋️ 每日訓練紀錄</h3>
+          <p>涵蓋胸、背、腿、肩、手、核心、有氧與其他 8 大部位，自動計算總訓練量（重量 × 組數 × 次數），支援日期／部位篩選與點擊列刪除。</p>
+        </div>
+        <div class="card">
+          <h3>🥗 AI 多模態飲食分析</h3>
+          <p>上傳餐點照片或輸入描述（防呆檢查至少擇一），呼叫 Gemini 估算品項、熱量、三大營養素與短評，可微調後儲存並累計當日總和。</p>
+        </div>
+        <div class="card gold">
+          <h3>📊 週期綜合習慣診斷</h3>
+          <p>切換最近 7 天或 30 天檢視數據卡與 Plotly 互動圖表，一鍵由 AI 產出總評、熱量盈虧、肌群均衡度與 3 點具體調整建議。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動介面預覽 -->
+    <section class="block" id="preview">
+      <div class="sec-kicker">INTERFACE PREVIEW</div>
+      <h2 class="sec-title">系統分頁功能預覽（示意）</h2>
+      <div class="preview-shell">
+        <div class="preview-tabs">
+          <button class="preview-tab active" data-tab="t1">🏋️ Tab 1 · 每日訓練紀錄</button>
+          <button class="preview-tab" data-tab="t2">🥗 Tab 2 · AI 飲食營養分析</button>
+          <button class="preview-tab" data-tab="t3">📈 Tab 3 · 週期統計與圖表</button>
+        </div>
+
+        <div class="preview-panel active" id="t1">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="lbl">計算公式</div><div class="val">重量 × 組數 × 次數</div><div class="sub">輸入數值即時預覽總訓練量</div></div>
+            <div class="kpi gold"><div class="lbl">支援篩選維度</div><div class="val">日期 ＋ 8 大部位</div><div class="sub">點擊表格任一列自動帶入刪除 ID</div></div>
+          </div>
+          <table class="clean-table">
+            <thead>
+              <tr><th>紀錄 ID</th><th>日期</th><th>部位</th><th>動作名稱</th><th>重量 (kg)</th><th>組數</th><th>次數</th><th>總訓練量 (kg)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>a3f91c20</td><td>2026-12-22</td><td>胸</td><td>槓鈴臥推</td><td>70.0</td><td>4</td><td>8</td><td><strong>2,240.0</strong></td></tr>
+              <tr><td>b7120e44</td><td>2026-12-22</td><td>手</td><td>過頭三頭臂屈伸</td><td>22.5</td><td>3</td><td>12</td><td><strong>810.0</strong></td></tr>
+              <tr><td>c940d112</td><td>2026-12-21</td><td>腿</td><td>高腳杯深蹲</td><td>28.0</td><td>4</td><td>12</td><td><strong>1,344.0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="preview-panel" id="t2">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="lbl">當日累計熱量</div><div class="val">2,130 kcal</div><div class="sub">目標 2,550 kcal（達成 84%）</div></div>
+            <div class="kpi gold"><div class="lbl">蛋白質累計</div><div class="val">150.0 g</div><div class="sub">目標 150 g（達成 100%）</div></div>
+            <div class="kpi"><div class="lbl">碳水化合物</div><div class="val">224.0 g</div><div class="sub">已記錄 4 餐</div></div>
+            <div class="kpi gold"><div class="lbl">脂肪累計</div><div class="val">60.0 g</div><div class="sub">三大營養素追蹤</div></div>
+          </div>
+          <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            使用者上傳餐點照片或文字敘述後，系統透過 Pydantic <code>DietAnalysisResult</code> 結構化回傳餐點明細與營養素估算，確認或微調數值即可一鍵儲存至個人飲食紀錄。
+          </p>
+        </div>
+
+        <div class="preview-panel" id="t3">
+          <div class="grid-2">
+            <div class="card">
+              <h3>每日熱量攝取趨勢（7 天示意）</h3>
+              <svg viewBox="0 0 340 175" width="100%" aria-label="每日熱量趨勢圖">
+                <line x1="35" y1="25" x2="320" y2="25" stroke="#EAE6DD" />
+                <line x1="35" y1="65" x2="320" y2="65" stroke="#EAE6DD" />
+                <line x1="35" y1="105" x2="320" y2="105" stroke="#EAE6DD" />
+                <line x1="35" y1="145" x2="320" y2="145" stroke="#D5CFC2" />
+                <line x1="35" y1="42" x2="320" y2="42" stroke="#C48B5C" stroke-width="2" stroke-dasharray="5,4" />
+                <text x="250" y="36" fill="#C48B5C" font-size="10" font-weight="bold">目標 2550 kcal</text>
+                <polyline fill="none" stroke="#2F5D50" stroke-width="2.8" points="50,46 94,61 138,56 182,81 226,46 270,61 312,56" />
+                <g fill="#FFFFFF" stroke="#2F5D50" stroke-width="2">
+                  <circle cx="50" cy="46" r="4"/><circle cx="94" cy="61" r="4"/><circle cx="138" cy="56" r="4"/>
+                  <circle cx="182" cy="81" r="4"/><circle cx="226" cy="46" r="4"/><circle cx="270" cy="61" r="4"/><circle cx="312" cy="56" r="4"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card gold">
+              <h3>AI 綜合評估報告四大章節</h3>
+              <p style="margin-bottom: 8px;"><strong>1. 整體執行表現總評</strong>：統整區間出勤率與飲食紀錄完整度。</p>
+              <p style="margin-bottom: 8px;"><strong>2. 熱量盈虧與營養素評估</strong>：對照增肌／減脂目標檢視達標狀況。</p>
+              <p style="margin-bottom: 8px;"><strong>3. 訓練強度與肌群均衡度</strong>：檢視各部位訓練頻率與恢復狀況。</p>
+              <p><strong>4. 下階段 3 點具體調整建議</strong>：提供可量化的飲食與課表行動方案。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模組架構 -->
+    <section class="block" id="architecture">
+      <div class="sec-kicker">ARCHITECTURE</div>
+      <h2 class="sec-title">專案檔案與模組分工</h2>
+      <table class="clean-table">
+        <thead>
+          <tr><th style="width: 22%;">檔案名稱</th><th>核心職責</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>app.py</code></td><td>Gradio <code>gr.Blocks</code> 質感風前端介面、登入註冊閘門、<code>gr.State</code> 工作階段隔離與公開分享設定</td></tr>
+          <tr><td><code>storage.py</code></td><td>PBKDF2-SHA256 密碼雜湊驗證（<code>data/users.json</code>）與依帳號隔離之 <code>data/users/&lt;帳號&gt;/</code> CRUD</td></tr>
+          <tr><td><code>ai_service.py</code></td><td><code>google-genai</code> 多模態圖片／文字營養辨識（<code>DietAnalysisResult</code>）與週期 Markdown 報告生成</td></tr>
+          <tr><td><code>analytics.py</code></td><td>7 天／30 天訓練量與營養素統計運算，以及 Plotly 趨勢圖、部位長條圖與營養佔比環圈圖</td></tr>
+          <tr><td><code>demo_data.py</code></td><td>產生過去 14 天模擬訓練與台灣飲食資料（支援 CLI 執行與網頁一鍵匯入）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 快速啟動 -->
+    <section class="block" id="quickstart">
+      <div class="sec-kicker">QUICK START</div>
+      <h2 class="sec-title">本地安裝與啟動指令（Windows PowerShell）</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. 建立環境並安裝套件</h3>
+          <pre class="code-block">python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt</pre>
+        </div>
+        <div class="card gold">
+          <h3>2. 設定 .env 並啟動系統</h3>
+          <pre class="code-block">Copy-Item .env.example .env
+# 編輯 .env 填入 GEMINI_API_KEY
+python app.py</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ATELIER FIT · 健身與飲食分析系統（Fitness &amp; Diet Analysis System）
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.preview-tab');
+    const panels = document.querySelectorAll('.preview-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        panels.forEach((p) => p.classList.toggle('active', p.id === target));
+      });
+    });
+  </script>
+</body>
+</html>
